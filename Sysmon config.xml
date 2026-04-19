@@ -1,0 +1,67 @@
+<Sysmon schemaversion="4.91">
+<EventFiltering>
+<RuleGroup name="" groupRelation="or">
+<DnsQuery onmatch="include">
+<QueryName condition="contains">openai.com</QueryName>
+<QueryName condition="contains">chatgpt.com</QueryName>
+<QueryName condition="contains">gemini.google.com</QueryName>
+<QueryName condition="contains">claude.ai</QueryName>
+<QueryName condition="contains">anthropic.com</QueryName>
+<QueryName condition="contains">copilot.microsoft.com</QueryName>
+<QueryName condition="contains">perplexity.ai</QueryName>
+<QueryName condition="contains">meta.ai</QueryName>
+</DnsQuery>
+</RuleGroup>
+<RuleGroup name="" groupRelation="or">
+<ProcessCreate onmatch="include">
+<Image condition="contains">ChatGPT</Image>
+<Image condition="contains">Gemini</Image>
+<Image condition="contains">Claude</Image>
+<Image condition="contains">Copilot</Image>
+<Image condition="contains">OpenAI</Image>
+<CurrentDirectory condition="contains">\Downloads\</CurrentDirectory>
+<CommandLine condition="contains">ChatGPT</CommandLine>
+<CommandLine condition="contains">Gemini</CommandLine>
+<CommandLine condition="contains">Claude</CommandLine>
+<CommandLine condition="contains">openai</CommandLine>
+<ParentImage condition="contains">WinStore</ParentImage>
+<ParentImage condition="contains">WindowsStore</ParentImage>
+</ProcessCreate>
+</RuleGroup>
+<RuleGroup name="" groupRelation="or">
+<FileCreate onmatch="include">
+<TargetFilename condition="contains">\Downloads\</TargetFilename>
+<TargetFilename condition="contains">ChatGPT</TargetFilename>
+<TargetFilename condition="contains">Gemini</TargetFilename>
+<TargetFilename condition="contains">Claude</TargetFilename>
+<TargetFilename condition="contains">Copilot</TargetFilename>
+<TargetFilename condition="end with">.exe</TargetFilename>
+<TargetFilename condition="end with">.msi</TargetFilename>
+<TargetFilename condition="end with">.msix</TargetFilename>
+</FileCreate>
+</RuleGroup>
+<RuleGroup name="" groupRelation="or">
+<RegistryEvent onmatch="include">
+<TargetObject condition="contains">ChatGPT</TargetObject>
+<TargetObject condition="contains">OpenAI</TargetObject>
+<TargetObject condition="contains">Gemini</TargetObject>
+<TargetObject condition="contains">Claude</TargetObject>
+<TargetObject condition="contains">Anthropic</TargetObject>
+<TargetObject condition="contains">Copilot</TargetObject>
+<TargetObject condition="contains">SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall</TargetObject>
+</RegistryEvent>
+</RuleGroup>
+<RuleGroup name="" groupRelation="or">
+<NetworkConnect onmatch="include">
+<DestinationHostname condition="contains">openai.com</DestinationHostname>
+<DestinationHostname condition="contains">chatgpt.com</DestinationHostname>
+<DestinationHostname condition="contains">gemini.google.com</DestinationHostname>
+<DestinationHostname condition="contains">claude.ai</DestinationHostname>
+<DestinationHostname condition="contains">anthropic.com</DestinationHostname>
+<DestinationHostname condition="contains">copilot.microsoft.com</DestinationHostname>
+<DestinationHostname condition="contains">perplexity.ai</DestinationHostname>
+<DestinationHostname condition="contains">meta.ai</DestinationHostname>
+</NetworkConnect>
+</RuleGroup>
+</EventFiltering>
+</Sysmon>
