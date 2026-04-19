@@ -1,0 +1,28 @@
+group name="windows,sysmon,">
+
+  <!-- DNS Query - Event 22 -->
+  <rule id="61650" level="4" overwrite="yes">
+    <if_sid>61600</if_sid>
+    <field name="win.system.eventID">^22$</field>
+    <description>Sysmon - Event 22: DNS Query detected</description>
+    <options>no_full_log</options>
+    <group>sysmon_event_22,</group>
+  </rule>
+
+  <!-- File Create - Event 11 (AI installer detection) -->
+  <rule id="61632" level="4" overwrite="yes">
+    <if_sid>61600</if_sid>
+    <field name="win.system.eventID">^11$</field>
+    <description>Sysmon - Event 11: File created - possible AI application installer detected</description>
+    <options>no_full_log</options>
+    <group>sysmon_event_11,</group>
+  </rule>
+
+  <!-- Registry Value Set - Event 13 (AI installation confirmation) -->
+  <rule id="61640" level="4" overwrite="yes">
+    <if_sid>61600</if_sid>
+    <field name="win.system.eventID">^13$</field>
+    <description>Sysmon - Event 13: Registry value set - AI application installation confirmed</description>
+    <options>no_full_log</options>
+    <group>sysmon_event_13,</group>
+  </rule>
